@@ -4,7 +4,7 @@ Welcome to **CSS BG**! 🚀 A collection of 24 customizable CSS-only backgrounds
 
 ## 🚀 Demo
 
-You can try the generator in action by [clicking here](https://good-gis.github.io/css-visuals/)
+You can try the generator in action by [clicking here](https://good-gis.github.io/cssbg/)
 
 ## 📋 Features
 
@@ -32,13 +32,13 @@ To run this project locally, follow these steps:
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/good-gis/css-visuals.git
+   git clone https://github.com/good-gis/cssbg.git
    ```
 
 2. Navigate to the project directory:
 
    ```bash
-   cd css-visuals
+   cd cssbg
    ```
 
 3. Install dependencies:
@@ -117,4 +117,4 @@ If you have any questions, feel free to reach out:
 
 ---
 
-Thanks for checking out CSS Visuals! Hope it saves you time on your next project. 😊
+Thanks for checking out CSS BG! Hope it saves you time on your next project. 😊
