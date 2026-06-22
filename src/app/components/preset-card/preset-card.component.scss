@@ -1,0 +1,55 @@
+@use '../../../styles/variables' as *;
+
+.card {
+  display: block;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: all $transition-base;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $color-accent;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(108, 92, 231, 0.2);
+  }
+}
+
+.card-preview {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid $color-border;
+  overflow: hidden;
+}
+
+.preview-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.card-body {
+  padding: $spacing-md;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: $spacing-sm;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tag {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  background: rgba(108, 92, 231, 0.15);
+  color: $color-accent;
+  border-radius: $radius-full;
+}

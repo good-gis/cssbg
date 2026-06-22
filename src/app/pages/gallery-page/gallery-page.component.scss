@@ -1,0 +1,121 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.gallery-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: $spacing-2xl $spacing-lg;
+}
+
+.gallery-hero {
+  text-align: center;
+  margin-bottom: $spacing-2xl;
+
+  .hero-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: $spacing-md;
+
+    @include mobile {
+      font-size: 1.8rem;
+    }
+  }
+
+  .hero-subtitle {
+    color: $color-text-secondary;
+    font-size: 1.1rem;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+}
+
+.gallery-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  margin-bottom: $spacing-xl;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-full;
+  color: $color-text;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color $transition-fast;
+
+  &::placeholder {
+    color: $color-text-secondary;
+  }
+
+  &:focus {
+    border-color: $color-accent;
+  }
+}
+
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $spacing-sm;
+}
+
+.filter-chip {
+  padding: 6px 16px;
+  border-radius: $radius-full;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  color: $color-text-secondary;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    border-color: $color-text-secondary;
+    color: $color-text;
+  }
+
+  &.active {
+    background: $color-accent;
+    border-color: $color-accent;
+    color: #fff;
+  }
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: $spacing-lg;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: $spacing-2xl;
+  color: $color-text-secondary;
+}
+
+@include mobile {
+  .gallery-page {
+    padding: $spacing-lg $spacing-md;
+  }
+
+  .gallery-hero .hero-title {
+    font-size: 1.8rem;
+  }
+
+  .preset-grid {
+    grid-template-columns: 1fr;
+  }
+}

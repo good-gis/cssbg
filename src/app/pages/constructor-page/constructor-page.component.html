@@ -1,0 +1,80 @@
+@if (error()) {
+  <div class="error-state">
+    <h2>Not Found</h2>
+    <p>{{ error() }}</p>
+    <a routerLink="/">Back to Gallery</a>
+  </div>
+} @else if (preset(); as preset) {
+  <div class="constructor-layout">
+    <div class="preview-area">
+      <bg-preview
+        [cssTemplate]="preset.cssTemplate"
+        [values]="values()"
+        [showLanding]="showLanding()"
+      ></bg-preview>
+    </div>
+
+    <aside class="controls-panel">
+      <div class="panel-header">
+        <h2 class="preset-name">{{ preset.name }}</h2>
+        <p class="preset-desc">{{ preset.description }}</p>
+      </div>
+
+      <div class="controls-list">
+        @for (control of preset.controls; track control.key) {
+          @if (isColorControl(control)) {
+            <color-picker
+              [label]="control.label"
+              [color]="$any(values())[control.key]"
+              (colorChange)="onValueChange(control.key, $event)"
+            ></color-picker>
+          } @else if (isRangeControl(control)) {
+            <control-slider
+              [label]="control.label"
+              [value]="$any(values())[control.key]"
+              [min]="control.min"
+              [max]="control.max"
+              [step]="control.step"
+              (valueChange)="onValueChange(control.key, $event)"
+            ></control-slider>
+          } @else if (isSelectControl(control)) {
+            <control-select
+              [label]="control.label"
+              [value]="$any(values())[control.key]"
+              [options]="control.options"
+              (valueChange)="onValueChange(control.key, $event)"
+            ></control-select>
+          }
+        }
+      </div>
+
+      <div class="panel-actions">
+        <button class="action-btn" (click)="toggleLanding()">
+          {{ showLanding() ? 'Hide' : 'Show' }} Landing Preview
+        </button>
+        <button class="action-btn" (click)="toggleCode()">
+          {{ showCode() ? 'Hide' : 'Show' }} CSS
+        </button>
+      </div>
+
+      <div class="export-actions">
+        <button class="action-btn export-btn" (click)="onCopyCss()">📋 Copy CSS</button>
+        <button class="action-btn export-btn" (click)="onCopyHtml()">📄 Copy HTML + CSS</button>
+        <button class="action-btn export-btn" (click)="onDownloadCss()">⬇ Download .css</button>
+        <button class="action-btn export-btn save-btn" (click)="onSaveToCollection()">
+          @if (saveSuccess()) {
+            ✅ Saved!
+          } @else {
+            💾 Save to Collection
+          }
+        </button>
+      </div>
+
+      @if (showCode()) {
+        <div class="code-view">
+          <pre><code>{{ generatedCss() }}</code></pre>
+        </div>
+      }
+    </aside>
+  </div>
+}

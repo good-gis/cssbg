@@ -1,0 +1,101 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.collection-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: $spacing-2xl $spacing-lg;
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: $spacing-xl;
+}
+
+.collection-grid {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.collection-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md $spacing-lg;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  transition: border-color $transition-fast;
+
+  &:hover {
+    border-color: $color-text-secondary;
+  }
+}
+
+.card-info {
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .card-meta {
+    font-size: 0.8rem;
+    color: $color-text-secondary;
+  }
+}
+
+.card-actions {
+  display: flex;
+  gap: $spacing-lg;
+  align-items: center;
+}
+
+.action-link {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: $color-accent;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 0;
+  text-decoration: none;
+
+  &:hover {
+    color: $color-accent-hover;
+  }
+
+  &.danger {
+    color: #e74c3c;
+    &:hover { color: #c0392b; }
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: $spacing-2xl 0;
+
+  .empty-text {
+    color: $color-text-secondary;
+    margin-bottom: $spacing-md;
+    font-size: 1.1rem;
+  }
+}
+
+.browse-link {
+  display: inline-block;
+  padding: 10px 24px;
+  background: $color-accent;
+  color: #fff;
+  border-radius: $radius-full;
+  font-weight: 500;
+  transition: background $transition-fast;
+  text-decoration: none;
+
+  &:hover {
+    background: $color-accent-hover;
+    color: #fff;
+  }
+}
