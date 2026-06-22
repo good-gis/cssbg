@@ -1,6 +1,6 @@
-# 🎨 CSS Visuals — Interactive CSS Background Generator
+# 🎨 CSS BG — Interactive CSS Background Generator
 
-Welcome to **CSS Visuals**! 🚀 A collection of 24 customizable CSS-only backgrounds with live preview, interactive controls, and one-click export. No external assets, no JavaScript animations — just pure CSS magic.
+Welcome to **CSS BG**! 🚀 A collection of 24 customizable CSS-only backgrounds with live preview, interactive controls, and one-click export. No external assets, no JavaScript animations — just pure CSS magic.
 
 ## 🚀 Demo
 
